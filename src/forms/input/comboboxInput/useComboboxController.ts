@@ -210,6 +210,9 @@ export const useComboboxController = <T>({
                   (item) => getItemKey(item) === selectedKey,
               );
     const initialActiveIndex = Math.max(selectedIndex, 0);
+    const focusActiveIndex = isInputCleared
+        ? selectedIndex
+        : initialActiveIndex;
 
     useEffect(() => {
         if (!showContainer || filteredItems.length === 0) {
@@ -322,7 +325,7 @@ export const useComboboxController = <T>({
         skipBlurRef.current = false;
         const shouldOpen = interactive && !disableOpenOnFocus;
         setIsOpen(shouldOpen);
-        setActiveIndex(shouldOpen ? initialActiveIndex : -1);
+        setActiveIndex(shouldOpen ? focusActiveIndex : -1);
         onFocus?.(e);
     };
 
@@ -485,7 +488,7 @@ export const useComboboxController = <T>({
     const openMenu = () => {
         if (interactive) {
             setIsOpen(true);
-            setActiveIndex(initialActiveIndex);
+            setActiveIndex(focusActiveIndex);
         }
     };
 
