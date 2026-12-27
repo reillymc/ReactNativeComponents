@@ -30,12 +30,16 @@ export type MenuItemTheme = {
     };
 };
 
+/**
+ * Low-level menu row primitive.
+ */
 export interface MenuItemProps {
     label: string;
     description?: string;
     searchValue?: string;
     highlighted?: InteractionSurfaceProps["highlighted"];
     disabled?: InteractionSurfaceProps["disabled"];
+    id?: InteractionSurfaceProps["id"];
     accessibilityLabel?: string;
     role?: InteractionSurfaceProps["role"];
     tabIndex?: InteractionSurfaceProps["tabIndex"];

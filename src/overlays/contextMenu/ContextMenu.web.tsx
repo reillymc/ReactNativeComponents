@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
     type DimensionValue,
@@ -10,14 +10,9 @@ import {
     type ViewStyle,
 } from "react-native";
 
-import { Menu } from "../menu";
-import type {
-    ContextMenuAction,
-    ContextMenuPosition,
-    ContextMenuProps,
-} from "./ContextMenu";
+import { getMenuChildEntries, type MenuChildEntry, MenuList } from "../menu";
+import type { ContextMenuPosition, ContextMenuProps } from "./ContextMenu";
 import { ContextMenuItem } from "./ContextMenuItem";
-import { ContextMenuItemContext } from "./ContextMenuItemContext";
 import { useContextMenuTrigger } from "./useContextMenuTrigger.web";
 
 const FIXED_POSITION = "fixed" as ViewStyle["position"];
@@ -29,47 +24,18 @@ type MenuSize = {
     height: number;
 };
 
-type MenuItemEntry = {
-    element: HTMLElement;
-    index: number;
-};
-
-const getNavigationIndex = (
-    key: string,
-    currentIndex: number,
-    length: number,
-): number | undefined => {
-    switch (key) {
-        case "ArrowDown":
-            return currentIndex < 0 ? 0 : currentIndex + 1;
-        case "ArrowUp":
-            return currentIndex < 0 ? length - 1 : currentIndex - 1;
-        case "Home":
-            return 0;
-        case "End":
-            return length - 1;
-        default:
-            return undefined;
-    }
-};
-
-type ContextMenuOverlayProps<A extends ContextMenuAction> = {
+type ContextMenuOverlayProps = {
     position: ContextMenuPosition;
-    actions: ReadonlyArray<A>;
-    onActionPress?: (action: A) => void;
+    entries: ReadonlyArray<MenuChildEntry>;
     onDismiss: (restoreFocus?: boolean) => void;
-    renderItem?: (action: A) => ReactNode;
 };
 
-const ContextMenuOverlay = <A extends ContextMenuAction>({
+const ContextMenuOverlay = ({
     position,
-    actions,
-    onActionPress,
+    entries,
     onDismiss,
-    renderItem,
-}: ContextMenuOverlayProps<A>) => {
+}: ContextMenuOverlayProps) => {
     const [size, setSize] = useState<MenuSize>();
-    const [activeIndex, setActiveIndex] = useState<number>();
     const menuRef = useRef<ViewInstance>(null);
     const { width: viewportWidth, height: viewportHeight } =
         useWindowDimensions();
@@ -88,36 +54,6 @@ const ContextMenuOverlay = <A extends ContextMenuAction>({
         const node = menuRef.current as HTMLElement | null;
         if (!node) return;
 
-        const getMenuItems = (): MenuItemEntry[] =>
-            Array.from(node.querySelectorAll<HTMLElement>('[role="menuitem"]'))
-                .map((element, index) => ({ element, index }))
-                .filter(
-                    ({ element }) =>
-                        element.getAttribute("aria-disabled") !== "true",
-                );
-
-        const focusItem = (position: number) => {
-            const items = getMenuItems();
-            if (items.length === 0) return;
-
-            const item = items[(position + items.length) % items.length];
-            if (!item) return;
-
-            item.element.focus();
-            setActiveIndex(item.index);
-        };
-
-        const getFocusedPosition = (items: MenuItemEntry[]) => {
-            const activeElement = document.activeElement;
-            if (!activeElement) return -1;
-
-            return items.findIndex(
-                ({ element }) =>
-                    element === activeElement ||
-                    element.contains(activeElement),
-            );
-        };
-
         const isInsideMenu = (target: EventTarget | null) =>
             !!target && target instanceof Node && node.contains(target);
 
@@ -134,24 +70,7 @@ const ContextMenuOverlay = <A extends ContextMenuAction>({
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape" || event.key === "Tab") {
                 onDismiss(true);
-                return;
             }
-
-            if (!isInsideMenu(event.target)) return;
-
-            const items = getMenuItems();
-            if (items.length === 0) return;
-
-            const nextPosition = getNavigationIndex(
-                event.key,
-                getFocusedPosition(items),
-                items.length,
-            );
-
-            if (nextPosition === undefined) return;
-
-            event.preventDefault();
-            focusItem(nextPosition);
         };
 
         document.addEventListener("mousedown", handleMouseDown, true);
@@ -159,10 +78,7 @@ const ContextMenuOverlay = <A extends ContextMenuAction>({
         window.addEventListener("resize", handleResize);
         document.addEventListener("keydown", handleKeyDown, true);
 
-        const frame = requestAnimationFrame(() => node.focus());
-
         return () => {
-            cancelAnimationFrame(frame);
             document.removeEventListener("mousedown", handleMouseDown, true);
             window.removeEventListener("scroll", handleScroll, true);
             window.removeEventListener("resize", handleResize);
@@ -192,10 +108,11 @@ const ContextMenuOverlay = <A extends ContextMenuAction>({
             : position.y;
 
     return createPortal(
-        <View
-            ref={menuRef}
-            role="menu"
-            tabIndex={-1}
+        <MenuList
+            entries={entries}
+            menuRef={menuRef}
+            onDismiss={() => onDismiss(true)}
+            autoFocus
             onLayout={onLayout}
             style={[
                 styles.container,
@@ -210,69 +127,37 @@ const ContextMenuOverlay = <A extends ContextMenuAction>({
                       }
                     : styles.hidden,
             ]}
-        >
-            <Menu
-                data={actions}
-                activeIndex={activeIndex}
-                initialNumToRender={actions.length}
-                keyExtractor={(item) => item.key}
-                renderItem={({ item, index }) => {
-                    const onActionActivated = () => {
-                        onActionPress?.(item);
-                        onDismiss(true);
-                    };
-
-                    return (
-                        <ContextMenuItemContext.Provider
-                            key={item.key}
-                            value={{
-                                active: index === activeIndex,
-                                onActionActivated,
-                            }}
-                        >
-                            {renderItem ? (
-                                renderItem(item)
-                            ) : (
-                                <ContextMenuItem
-                                    label={item.label}
-                                    description={item.description}
-                                    disabled={item.disabled}
-                                />
-                            )}
-                        </ContextMenuItemContext.Provider>
-                    );
-                }}
-            />
-        </View>,
+        />,
         document.body,
     );
 };
 
-export const ContextMenu = <A extends ContextMenuAction = ContextMenuAction>({
-    actions,
-    onActionPress,
-    renderItem,
+export const ContextMenu = ({
+    trigger,
+    children,
     style,
     tabIndex,
-    children,
-}: ContextMenuProps<A>) => {
+}: ContextMenuProps) => {
+    const entries = getMenuChildEntries(
+        children,
+        (element) => element.type === ContextMenuItem,
+    );
+    const hasItems = entries.some((entry) => entry.kind === "item");
     const { rootProps, position, dismiss } = useContextMenuTrigger({
-        hasActions: actions.length > 0,
+        hasActions: hasItems,
         tabIndex,
     });
 
     return (
         <>
             <View {...rootProps} style={style}>
-                {children}
+                {trigger}
             </View>
             {position ? (
                 <ContextMenuOverlay
                     position={position}
-                    actions={actions}
-                    onActionPress={onActionPress}
+                    entries={entries}
                     onDismiss={dismiss}
-                    renderItem={renderItem}
                 />
             ) : null}
         </>

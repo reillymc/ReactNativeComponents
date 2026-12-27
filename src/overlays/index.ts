@@ -1,7 +1,6 @@
 export type { AnchoredContainerTheme } from "./anchoredContainer";
 export {
     ContextMenu,
-    type ContextMenuAction,
     ContextMenuItem,
     type ContextMenuItemProps,
     type ContextMenuProps,
@@ -9,7 +8,11 @@ export {
 export type {
     MenuItemProps,
     MenuItemTheme,
-    MenuProps,
     MenuTheme,
 } from "./menu";
-export { Menu, MenuItem } from "./menu";
+export { MenuItem } from "./menu";
+export type {
+    MenuButtonItemProps,
+    MenuButtonProps,
+} from "./menuButton";
+export { MenuButton, MenuButtonItem } from "./menuButton";

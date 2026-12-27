@@ -22,6 +22,10 @@ export type MenuTheme = {
     textColor: ColorValue;
 };
 
+/**
+ * Low-level menu list primitive. Use `MenuButton` for a button-triggered
+ * menu, or `ContextMenu` for a context-triggered menu.
+ */
 export type MenuProps<T = unknown> = {
     data: ReadonlyArray<T>;
     renderItem: ListRenderItem<T>;

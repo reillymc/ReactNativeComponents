@@ -190,7 +190,7 @@ const ComponentScreens: Array<ComponentScreenSection> = [
     {
         sectionName: "Overlays",
         data: [
-            { name: "Menu", href: "/MenuPage" },
+            { name: "Menu Button", href: "/MenuPage" },
             { name: "Context Menu", href: "/ContextMenuPage" },
         ],
     },

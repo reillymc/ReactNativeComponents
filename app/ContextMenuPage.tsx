@@ -1,4 +1,5 @@
 import Octicons from "@react-native-vector-icons/octicons";
+import { Divider } from "@reillymc/react-native-components/display";
 import {
     ContextMenu,
     ContextMenuItem,
@@ -7,32 +8,24 @@ import { Text } from "@reillymc/react-native-components/typography";
 
 import { ComponentPage } from "../demo/components";
 
-const actions = [
-    { key: "edit", label: "Edit" },
-    { key: "delete", label: "Delete" },
-] as const;
-
-const icons = {
-    edit: { iconSet: Octicons, iconName: "pencil" },
-    delete: { iconSet: Octicons, iconName: "trash" },
-} as const;
-
 const ContextMenuPage = () => (
     <ComponentPage
         componentName="Context Menu"
         component={
-            <ContextMenu
-                actions={actions}
-                onActionPress={() => null}
-                renderItem={(action) => (
-                    <ContextMenuItem
-                        label={action.label}
-                        {...icons[action.key]}
-                    />
-                )}
-                tabIndex={0}
-            >
-                <Text>Right click me</Text>
+            <ContextMenu trigger={<Text>Right click me</Text>} tabIndex={0}>
+                <ContextMenuItem
+                    label="Edit"
+                    iconSet={Octicons}
+                    iconName="pencil"
+                    onPress={() => null}
+                />
+                <Divider />
+                <ContextMenuItem
+                    label="Delete"
+                    iconSet={Octicons}
+                    iconName="trash"
+                    onPress={() => null}
+                />
             </ContextMenu>
         }
     />

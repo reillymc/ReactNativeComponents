@@ -11,6 +11,7 @@ import { defaultSwipeActionTheme } from "../actions/swipeAction/SwipeAction.them
 import { defaultAvatarTheme } from "../display/avatar/Avatar.theme";
 import { defaultBadgeTheme } from "../display/badge/Badge.theme";
 import { defaultContentRowTheme } from "../display/contentRow/ContentRow.theme";
+import { defaultDividerTheme } from "../display/divider/Divider.theme";
 import { defaultListItemTheme } from "../display/listItem/ListItem.theme";
 import { defaultRatingTheme } from "../display/rating/Rating.theme";
 import { defaultTagTheme } from "../display/tag/Tag.theme";
@@ -73,6 +74,7 @@ export const definitions: ThemeDefinitions = {
     tag: defaultTagTheme,
     tagIcon: defaultTagIconTheme,
     contentRow: defaultContentRowTheme,
+    divider: defaultDividerTheme,
     listItem: defaultListItemTheme,
     menu: defaultMenuTheme,
     menuItem: defaultMenuItemTheme,

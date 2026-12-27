@@ -11,6 +11,7 @@ export interface InteractionSurfaceProps
         | "highlighted"
         | "onPress"
         | "hitSlop"
+        | "id"
         | "tabIndex"
         | "accessibilityLabel"
         | "role"

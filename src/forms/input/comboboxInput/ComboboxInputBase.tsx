@@ -8,11 +8,11 @@ import type { AnimatedRef } from "react-native-reanimated";
 import type { DeepPartial } from "@reillymc/es-utils";
 
 import { useComponent, useForwardedRef } from "../../../internal";
-import { Menu, MenuItem } from "../../../overlays";
 import {
     AnchoredContainer,
     type AnchoredContainerProps,
 } from "../../../overlays/anchoredContainer";
+import { Menu, MenuItem } from "../../../overlays/menu";
 import {
     FieldTextInput,
     type FieldTextInputProps,
