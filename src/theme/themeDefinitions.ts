@@ -6,11 +6,12 @@ import { defaultButtonTheme } from "../actions/button/Button.theme";
 import { defaultButtonBaseTheme } from "../actions/button/ButtonBase.theme";
 import { defaultIconButtonTheme } from "../actions/button/IconButton.theme";
 import { defaultIconButtonBaseTheme } from "../actions/button/IconButtonBase.theme";
-import { defaultContextActionTheme } from "../actions/contextAction/ContextAction.theme";
 import { defaultStateLayerTheme } from "../actions/surface/StateLayer.theme";
+import { defaultSwipeActionTheme } from "../actions/swipeAction/SwipeAction.theme";
 import { defaultAvatarTheme } from "../display/avatar/Avatar.theme";
 import { defaultBadgeTheme } from "../display/badge/Badge.theme";
 import { defaultContentRowTheme } from "../display/contentRow/ContentRow.theme";
+import { defaultDividerTheme } from "../display/divider/Divider.theme";
 import { defaultListItemTheme } from "../display/listItem/ListItem.theme";
 import { defaultRatingTheme } from "../display/rating/Rating.theme";
 import { defaultTagTheme } from "../display/tag/Tag.theme";
@@ -30,6 +31,7 @@ import { defaultTimeInputTheme } from "../forms/input/timeInput/TimeInput.theme"
 import { defaultToggleInputTheme } from "../forms/input/toggleInput/ToggleInput.theme";
 import { defaultIconTheme } from "../icons/Icon.theme";
 import { defaultIconBaseTheme } from "../icons/IconBase.theme";
+import { defaultSwipeActionContainerTheme } from "../layout/swipeActionContainer/SwipeActionContainer.theme";
 import { defaultAnchoredContainerTheme } from "../overlays/anchoredContainer/AnchoredContainer.theme";
 import { defaultMenuTheme } from "../overlays/menu/Menu.theme";
 import { defaultMenuItemTheme } from "../overlays/menu/MenuItem.theme";
@@ -72,12 +74,14 @@ export const definitions: ThemeDefinitions = {
     tag: defaultTagTheme,
     tagIcon: defaultTagIconTheme,
     contentRow: defaultContentRowTheme,
+    divider: defaultDividerTheme,
     listItem: defaultListItemTheme,
     menu: defaultMenuTheme,
     menuItem: defaultMenuItemTheme,
     avatar: defaultAvatarTheme,
     toast: defaultToastTheme,
-    contextAction: defaultContextActionTheme,
+    swipeAction: defaultSwipeActionTheme,
+    swipeActionContainer: defaultSwipeActionContainerTheme,
     anchoredContainer: defaultAnchoredContainerTheme,
     formContainer: defaultFormContainerTheme,
     formRow: defaultFormRowTheme,

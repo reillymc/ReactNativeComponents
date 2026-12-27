@@ -1,6 +1,5 @@
 import type { AnchoredContainerTheme } from "../../../overlays/anchoredContainer/AnchoredContainer";
-import type { MenuTheme } from "../../../overlays/menu/Menu";
-import type { MenuItemTheme } from "../../../overlays/menu/MenuItem";
+import type { MenuItemTheme, MenuTheme } from "../../../overlays/menu";
 import type { ThemeFactory } from "../../../theme/theme";
 import type { FieldTextInputTheme, FieldTheme } from "../../field";
 

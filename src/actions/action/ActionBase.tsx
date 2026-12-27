@@ -21,13 +21,80 @@ export type ActionBaseTheme = {
     borderRadius: number;
 };
 
+type WebKeyEvent = {
+    key?: string;
+    nativeEvent?: { key?: string };
+    ctrlKey?: boolean;
+    altKey?: boolean;
+    metaKey?: boolean;
+    preventDefault?: () => void;
+    currentTarget?: unknown;
+    target?: unknown;
+};
+
+const isMenuItemRole = (role: unknown) =>
+    role === "menuitem" ||
+    role === "menuitemcheckbox" ||
+    role === "menuitemradio";
+
+const isMenuSpaceEvent = (event: WebKeyEvent) => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return false;
+
+    const key = event.nativeEvent?.key ?? event.key;
+    return key === " " || key === "Spacebar";
+};
+
+const handleMenuSpaceKeyDown = (event: WebKeyEvent) => {
+    if (isMenuSpaceEvent(event)) {
+        event.preventDefault?.();
+    }
+};
+
+const handleMenuSpaceKeyUp = (event: WebKeyEvent) => {
+    if (!isMenuSpaceEvent(event)) return;
+
+    event.preventDefault?.();
+
+    const target = event.currentTarget ?? event.target;
+    if (
+        target != null &&
+        typeof target === "object" &&
+        "click" in target &&
+        typeof target.click === "function"
+    ) {
+        target.click();
+    }
+};
+
+const getWebKeyboardHandlers = ({
+    role,
+    accessibilityRole,
+    disabled,
+    hasOnPress,
+}: {
+    role: ActionBaseProps["role"];
+    accessibilityRole: ActionBaseProps["accessibilityRole"];
+    disabled?: boolean;
+    hasOnPress: boolean;
+}) => {
+    if (Platform.OS !== "web" || disabled || !hasOnPress) return {};
+    if (!(isMenuItemRole(role) || isMenuItemRole(accessibilityRole))) return {};
+
+    return {
+        onKeyDown: handleMenuSpaceKeyDown,
+        onKeyUp: handleMenuSpaceKeyUp,
+    };
+};
+
 export interface ActionBaseProps
     extends Pick<
         PressableProps,
         | "hitSlop"
+        | "id"
         | "tabIndex"
         | "onFocus"
         | "onBlur"
+        | "onPressIn"
         | "accessibilityLabel"
         | "role"
         | "accessibilityRole"
@@ -96,6 +163,12 @@ export const ActionBase: FC<ActionBaseProps> = ({
     }
     const resolvedRole =
         role ?? (accessibilityRole == null ? defaultRole : undefined);
+    const webKeyboardHandlers = getWebKeyboardHandlers({
+        role: resolvedRole,
+        accessibilityRole,
+        disabled,
+        hasOnPress: onPress != null,
+    });
     const linkProps =
         href == null
             ? {}
@@ -139,6 +212,7 @@ export const ActionBase: FC<ActionBaseProps> = ({
         <PressableBase
             {...pressableProps}
             {...linkProps}
+            {...webKeyboardHandlers}
             role={resolvedRole}
             accessibilityRole={accessibilityRole}
             hitSlop={resolvedHitSlop}
