@@ -110,7 +110,11 @@ const ComponentScreens: Array<ComponentScreenSection> = [
     },
     {
         sectionName: "Feedback",
-        data: [{ name: "Toast", href: "/ToastPage" }],
+        data: [
+            { name: "Empty State", href: "/EmptyStatePage" },
+            { name: "Status", href: "/StatusPage" },
+            { name: "Toast", href: "/ToastPage" },
+        ],
     },
     {
         sectionName: "Forms",

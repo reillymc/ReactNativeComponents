@@ -19,6 +19,8 @@ import type { RatingTheme } from "../display/rating/Rating";
 import type { TagTheme } from "../display/tag/Tag";
 import type { TagIconTheme } from "../display/tag/TagIcon";
 import type { ToggleIndicatorTheme } from "../display/toggleIndicator/ToggleIndicator";
+import type { EmptyStateTheme } from "../feedback/emptyState/EmptyState.theme";
+import type { StatusTheme } from "../feedback/status/Status.theme";
 import type { ToastTheme } from "../feedback/toast/Toast";
 import type { FieldTheme } from "../forms/field";
 import type { FormContainerTheme } from "../forms/formContainer/FormContainer";
@@ -77,6 +79,8 @@ export interface Theme {
     menu: MenuTheme;
     menuItem: MenuItemTheme;
     avatar: AvatarTheme;
+    emptyState: EmptyStateTheme;
+    status: StatusTheme;
     toast: ToastTheme;
     swipeAction: SwipeActionTheme;
     swipeActionContainer: SwipeActionContainerTheme;

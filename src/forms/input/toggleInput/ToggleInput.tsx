@@ -45,7 +45,7 @@ export const ToggleInput = <G extends string>({
             label={label}
             variant={variant}
             hideLabel
-            theme={{ help: { inset: helpInset } }}
+            theme={{ status: { inset: helpInset } }}
         >
             <ToggleControl
                 label={label}

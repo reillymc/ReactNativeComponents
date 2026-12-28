@@ -2,8 +2,8 @@ import { type FC, type ReactNode, useId } from "react";
 import { Pressable, type StyleProp, View, type ViewStyle } from "react-native";
 import type { DeepPartial } from "@reillymc/es-utils";
 
+import { Status } from "../../feedback/status";
 import type { ComponentIconAssets } from "../../icons/componentIconAssets";
-import { Icon } from "../../icons/Icon";
 import { defineStyles, useComponent } from "../../internal";
 import { Text } from "../../typography/text";
 import type { FieldTheme, InputVariant } from "./Field.theme";
@@ -138,31 +138,25 @@ export const Field: FC<FieldProps> = ({
                     )}
                 </View>
                 {!!(help || error) && (
-                    <View style={styles.helpText}>
+                    <View style={styles.status}>
                         {!!error && (
-                            <Icon
-                                {...icons.error}
-                                theme={{ color: theme.help.errorColor }}
-                                size="small"
+                            <Status
+                                message={error}
+                                iconSet={icons.error.iconSet}
+                                iconName={icons.error.iconName}
+                                nativeID={ids.errorId}
+                                size="caption"
+                                tone="danger"
+                                theme={theme.status}
                             />
                         )}
-                        {!!error && (
-                            <Text
-                                variant="caption"
-                                nativeID={ids.errorId}
-                                theme={{ color: theme.help.errorColor }}
-                            >
-                                {error}
-                            </Text>
-                        )}
                         {!!help && (
-                            <Text
-                                variant="caption"
+                            <Status
+                                message={help}
                                 nativeID={ids.helpId}
-                                theme={{ color: theme.help.color }}
-                            >
-                                {help}
-                            </Text>
+                                size="caption"
+                                theme={theme.status}
+                            />
                         )}
                     </View>
                 )}
@@ -188,11 +182,11 @@ const createStyles = defineStyles((theme: FieldTheme) => ({
         zIndex: 2,
         start: theme.surface.padding,
     },
-    helpText: {
+    status: {
         flexDirection: "row",
         flexWrap: "wrap",
-        gap: theme.help.gap,
-        marginStart: theme.help.inset,
+        gap: theme.status.gap,
+        marginStart: theme.status.inset,
         alignItems: "center",
     },
 }));

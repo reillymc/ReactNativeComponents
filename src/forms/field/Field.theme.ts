@@ -1,9 +1,14 @@
 import type { ColorValue, TextStyle } from "react-native";
 
+import type { StatusTheme } from "../../feedback/status/Status.theme";
 import type { SizeVariant } from "../../theme/size";
 import type { ThemeFactory } from "../../theme/theme";
 
 export type InputVariant = SizeVariant;
+
+export type FieldStatusTheme = StatusTheme & {
+    inset: number;
+};
 
 export type FieldTheme = {
     surface: {
@@ -29,18 +34,16 @@ export type FieldTheme = {
     label: {
         gap: number;
     };
-    help: {
-        gap: number;
-        color: ColorValue;
-        errorColor: ColorValue;
-        inset: number;
-    };
+    status: FieldStatusTheme;
     required: {
         color: ColorValue;
     };
 };
 
-export const defaultFieldTheme: ThemeFactory<"field"> = ({ palette }) => {
+export const defaultFieldTheme: ThemeFactory<"field"> = ({
+    palette,
+    theme,
+}) => {
     const { border, color, font, spacing } = palette;
 
     return {
@@ -70,10 +73,8 @@ export const defaultFieldTheme: ThemeFactory<"field"> = ({ palette }) => {
         label: {
             gap: spacing.tiny,
         },
-        help: {
-            gap: spacing.tiny,
-            color: color.mutedForeground,
-            errorColor: color.destructive,
+        status: {
+            ...theme.status,
             inset: spacing.small,
         },
         required: {
