@@ -1,6 +1,8 @@
 export {
     CollapsiblePanel,
     type CollapsiblePanelProps,
+    HorizontalCollapsiblePanel,
+    type HorizontalCollapsiblePanelProps,
 } from "./collapsiblePanel";
 export {
     SwipeActionContainer,
