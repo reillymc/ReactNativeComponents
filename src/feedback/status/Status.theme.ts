@@ -5,7 +5,7 @@ import type { TextVariant } from "../../typography/text/Text";
 
 export type StatusSize = Extract<TextVariant, "body" | "caption">;
 
-export type StatusTone = "info" | "success" | "warning" | "danger";
+export type StatusTone = "info" | "success" | "warning" | "error";
 
 export type StatusTheme = {
     color: Record<StatusTone, ColorValue>;
@@ -18,7 +18,7 @@ export const defaultStatusTheme: ThemeFactory<"status"> = ({ palette }) => ({
         info: palette.color.mutedForeground,
         success: palette.color.success,
         warning: palette.color.warning,
-        danger: palette.color.destructive,
+        error: palette.color.error,
     },
     gap: palette.spacing.small,
     iconSize: {

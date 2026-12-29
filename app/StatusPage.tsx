@@ -33,7 +33,7 @@ const propDefinitions: PropDefinitions<Props> = {
             { label: "Info", value: "info" },
             { label: "Success", value: "success" },
             { label: "Warning", value: "warning" },
-            { label: "Danger", value: "danger" },
+            { label: "Error", value: "error" },
         ],
     }),
     size: enumPropDefinition({

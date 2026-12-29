@@ -146,7 +146,7 @@ export const Field: FC<FieldProps> = ({
                                 iconName={icons.error.iconName}
                                 nativeID={ids.errorId}
                                 size="caption"
-                                tone="danger"
+                                tone="error"
                                 theme={theme.status}
                             />
                         )}

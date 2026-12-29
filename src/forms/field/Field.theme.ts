@@ -57,7 +57,7 @@ export const defaultFieldTheme: ThemeFactory<"field"> = ({
                 compact: 36,
             },
             padding: spacing.small,
-            errorBorderColor: color.destructive,
+            errorBorderColor: color.error,
         },
         text: {
             fontSize: font.size.regular,

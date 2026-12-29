@@ -19,6 +19,7 @@ export type ColorScheme = {
     secondaryForeground: ColorValue;
     destructive: ColorValue;
     destructiveForeground: ColorValue;
+    error: ColorValue;
     success: ColorValue;
     warning: ColorValue;
 
@@ -53,6 +54,7 @@ export const lightColorScheme: ColorScheme = {
     secondaryForeground: "#12263A",
     destructive: "#ff382e",
     destructiveForeground: "#F4EDEA",
+    error: "#d63333",
     success: "#4ed633",
     warning: "#f5c61d",
 
@@ -87,6 +89,7 @@ export const darkColorScheme: ColorScheme = {
     secondaryForeground: "#fafafa",
     destructive: "#ff5c54",
     destructiveForeground: "#fafafa",
+    error: "#d63333",
     success: "#4ed633",
     warning: "#f5c61d",
 
