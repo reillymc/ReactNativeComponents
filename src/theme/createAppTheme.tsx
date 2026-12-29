@@ -31,10 +31,14 @@ type AppThemedStylesContext<AppTheme> = ThemeContextValue & {
 
 type NamedStyles<T> = { [P in keyof T]: ViewStyle | TextStyle | ImageStyle };
 
+type AnyNamedStyles = {
+    [key: string]: ViewStyle | TextStyle | ImageStyle;
+};
+
 type AppThemedStylesFactory<AppTheme, Props, T extends NamedStyles<T>> = (
     context: AppThemedStylesContext<AppTheme>,
     props: Props,
-) => T & NamedStyles<T>;
+) => T & AnyNamedStyles;
 
 export const createAppTheme = <AppTheme extends object>(
     createValues: AppThemeFactory<AppTheme>,

@@ -11,10 +11,14 @@ export type PropFilter<Props, Keys extends keyof Props> = Required<
 
 type NamedStyles<T> = { [P in keyof T]: ViewStyle | TextStyle | ImageStyle };
 
+type AnyNamedStyles = {
+    [key: string]: ViewStyle | TextStyle | ImageStyle;
+};
+
 type StyleFactory<ThemeSlice, Props, T> = (
     theme: ThemeSlice,
     props: Props,
-) => T & NamedStyles<T>;
+) => T & AnyNamedStyles;
 
 type StylesFactory<ThemeSlice, Props, T> = Props extends undefined
     ? (theme: ThemeSlice) => T
