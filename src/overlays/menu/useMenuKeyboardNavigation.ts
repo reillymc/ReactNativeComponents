@@ -1,15 +1,8 @@
-import {
-    getInitialMenuIndex,
-    type MenuKeyboardNavigationOptions,
-    type MenuKeyboardNavigationResult,
+import type {
+    MenuKeyboardNavigationOptions,
+    MenuKeyboardNavigationResult,
 } from "./menuNavigation";
 
-export const useMenuKeyboardNavigation = ({
-    entries,
-    initialIndex,
-    autoFocus = false,
-}: MenuKeyboardNavigationOptions): MenuKeyboardNavigationResult => ({
-    activeIndex: autoFocus
-        ? getInitialMenuIndex(entries, initialIndex)
-        : initialIndex,
-});
+export const useMenuKeyboardNavigation = (
+    _options: MenuKeyboardNavigationOptions,
+): MenuKeyboardNavigationResult => ({ activeIndex: undefined });

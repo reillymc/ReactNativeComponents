@@ -37,6 +37,7 @@ import { defaultSwipeActionContainerTheme } from "../layout/swipeActionContainer
 import { defaultAnchoredContainerTheme } from "../overlays/anchoredContainer/AnchoredContainer.theme";
 import { defaultMenuTheme } from "../overlays/menu/Menu.theme";
 import { defaultMenuItemTheme } from "../overlays/menu/MenuItem.theme";
+import { defaultMenuButtonTheme } from "../overlays/menuButton/MenuButton.theme";
 import { defaultHighlightedTextTheme } from "../typography/text/HighlightedText.theme";
 import { defaultTextTheme } from "../typography/text/Text.theme";
 import { defaultTextBaseTheme } from "../typography/text/TextBase.theme";
@@ -79,6 +80,7 @@ export const definitions: ThemeDefinitions = {
     divider: defaultDividerTheme,
     listItem: defaultListItemTheme,
     menu: defaultMenuTheme,
+    menuButton: defaultMenuButtonTheme,
     menuItem: defaultMenuItemTheme,
     avatar: defaultAvatarTheme,
     emptyState: defaultEmptyStateTheme,

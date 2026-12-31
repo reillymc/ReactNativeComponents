@@ -5,6 +5,6 @@ export const defaultMenuTheme: ThemeFactory<"menu"> = ({ palette }) => ({
     borderRadius: palette.border.radius.regular,
     gap: palette.spacing.tiny,
     padding: palette.spacing.tiny,
-    maxHeight: 240,
+    maxHeight: 480,
     textColor: palette.color.elevatedForeground,
 });

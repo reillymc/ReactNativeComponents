@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import {
-    getInitialMenuIndex,
     getMenuItemId,
     getNextMenuIndex,
     type MenuKeyboardNavigationOptions,
@@ -22,11 +21,8 @@ export const useMenuKeyboardNavigation = ({
     initialIndex,
     autoFocus = false,
 }: MenuKeyboardNavigationOptions): MenuKeyboardNavigationResult => {
-    const [initialActiveIndex] = useState<number | undefined>(() =>
-        autoFocus ? getInitialMenuIndex(entries, initialIndex) : initialIndex,
-    );
     const [activeIndex, setActiveIndex] = useState<number | undefined>(
-        initialActiveIndex,
+        undefined,
     );
 
     useEffect(() => {
@@ -35,19 +31,10 @@ export const useMenuKeyboardNavigation = ({
         const node = menuRef.current as unknown as HTMLElement | null;
         if (!node) return;
 
-        const frame = requestAnimationFrame(() => {
-            if (initialActiveIndex === undefined) {
-                node.focus();
-                return;
-            }
-
-            document
-                .getElementById(getMenuItemId(menuId, initialActiveIndex))
-                ?.focus();
-        });
+        const frame = requestAnimationFrame(() => node.focus());
 
         return () => cancelAnimationFrame(frame);
-    }, [autoFocus, initialActiveIndex, menuId, menuRef]);
+    }, [autoFocus, menuRef]);
 
     useEffect(() => {
         const node = menuRef.current as unknown as HTMLElement | null;
@@ -56,7 +43,12 @@ export const useMenuKeyboardNavigation = ({
         const handleKeyDown = (event: KeyboardEvent) => {
             if (shouldIgnoreEvent(event)) return;
 
-            const nextIndex = getNextMenuIndex(entries, activeIndex, event.key);
+            const nextIndex = getNextMenuIndex(
+                entries,
+                activeIndex,
+                event.key,
+                initialIndex,
+            );
             if (nextIndex === undefined) return;
 
             event.preventDefault();
@@ -68,7 +60,7 @@ export const useMenuKeyboardNavigation = ({
         node.addEventListener("keydown", handleKeyDown);
 
         return () => node.removeEventListener("keydown", handleKeyDown);
-    }, [entries, activeIndex, menuId, menuRef]);
+    }, [entries, activeIndex, initialIndex, menuId, menuRef]);
 
     return { activeIndex };
 };

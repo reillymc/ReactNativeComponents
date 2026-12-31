@@ -10,14 +10,18 @@ import {
     type ViewInstance,
     type ViewStyle,
 } from "react-native";
+import type { DeepPartial } from "@reillymc/es-utils";
 
 import { useKey } from "../../hooks";
+import { useComponent } from "../../internal";
 import {
     getMenuChildEntries,
     type MenuChildEntry,
     MenuList,
     type MenuSelectionMode,
+    type MenuTheme,
 } from "../menu";
+import type { MenuButtonTheme } from "./MenuButton.theme";
 import { MenuButtonItem } from "./MenuButtonItem";
 
 export interface MenuButtonProps {
@@ -28,6 +32,7 @@ export interface MenuButtonProps {
     disabled?: boolean;
     style?: StyleProp<ViewStyle>;
     selectionMode?: MenuSelectionMode;
+    theme?: DeepPartial<MenuButtonTheme>;
 }
 
 type MenuPosition = {
@@ -40,6 +45,7 @@ type MenuButtonOverlayProps = {
     entries: ReadonlyArray<MenuChildEntry>;
     accessibilityLabel?: string;
     menuWidth: number;
+    menuTheme: MenuTheme;
     screenHeight: number;
     screenWidth: number;
     position: MenuPosition;
@@ -47,10 +53,13 @@ type MenuButtonOverlayProps = {
     onDismiss: () => void;
 };
 
+const MIN_MENU_HEIGHT = 160;
+
 const MenuButtonOverlay = ({
     entries,
     accessibilityLabel,
     menuWidth,
+    menuTheme,
     screenHeight,
     screenWidth,
     position,
@@ -62,11 +71,19 @@ const MenuButtonOverlay = ({
     const selectedIndex = entries.findIndex(
         (entry) => entry.kind === "item" && entry.selected === true,
     );
+    const initialScrollIndex =
+        selectionMode === "single" && selectedIndex >= 0
+            ? selectedIndex
+            : undefined;
+    const requestedMaxHeight = menuTheme.maxHeight;
     const availableHeight =
         Number.isFinite(screenHeight) && screenHeight > 0 && position.y > 0
             ? screenHeight - position.y - 24
-            : 480;
-    const maxHeight = Math.max(160, Math.min(480, availableHeight));
+            : requestedMaxHeight;
+    const maxHeight = Math.max(
+        MIN_MENU_HEIGHT,
+        Math.min(requestedMaxHeight, availableHeight),
+    );
     const left =
         position.x + menuWidth > screenWidth
             ? position.x - menuWidth + position.width
@@ -80,8 +97,8 @@ const MenuButtonOverlay = ({
                 selectionMode={selectionMode}
                 accessibilityLabel={accessibilityLabel}
                 autoFocus
-                initialIndex={selectedIndex >= 0 ? selectedIndex : undefined}
-                menuTheme={{ maxHeight }}
+                initialScrollIndex={initialScrollIndex}
+                menuTheme={{ ...menuTheme, maxHeight }}
                 style={[
                     styles.menu,
                     {
@@ -114,7 +131,9 @@ export const MenuButton = ({
     disabled,
     style,
     selectionMode = "single",
+    theme: themeOverrides,
 }: MenuButtonProps) => {
+    const { theme } = useComponent("menuButton", { themeOverrides });
     const triggerRef = useRef<ViewInstance>(null);
     const [visible, setVisible] = useState(false);
     const [position, setPosition] = useState<MenuPosition>({
@@ -167,6 +186,7 @@ export const MenuButton = ({
                         entries={entries}
                         accessibilityLabel={accessibilityLabel}
                         menuWidth={menuWidth}
+                        menuTheme={theme.menu}
                         position={position}
                         screenHeight={screenHeight}
                         screenWidth={screenWidth}

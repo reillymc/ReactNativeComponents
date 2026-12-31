@@ -14,5 +14,6 @@ export { MenuItem } from "./menu";
 export type {
     MenuButtonItemProps,
     MenuButtonProps,
+    MenuButtonTheme,
 } from "./menuButton";
 export { MenuButton, MenuButtonItem } from "./menuButton";

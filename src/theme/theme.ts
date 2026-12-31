@@ -38,6 +38,7 @@ import type { IconBaseTheme } from "../icons/IconBase";
 import type { SwipeActionContainerTheme } from "../layout/swipeActionContainer/SwipeActionContainer";
 import type { AnchoredContainerTheme } from "../overlays/anchoredContainer/AnchoredContainer";
 import type { MenuItemTheme, MenuTheme } from "../overlays/menu";
+import type { MenuButtonTheme } from "../overlays/menuButton/MenuButton.theme";
 import type { HighlightedTextTheme } from "../typography/text/HighlightedText";
 import type { TextTheme } from "../typography/text/Text";
 import type { TextBaseTheme } from "../typography/text/TextBase";
@@ -77,6 +78,7 @@ export interface Theme {
     divider: DividerTheme;
     listItem: ListItemTheme;
     menu: MenuTheme;
+    menuButton: MenuButtonTheme;
     menuItem: MenuItemTheme;
     avatar: AvatarTheme;
     emptyState: EmptyStateTheme;

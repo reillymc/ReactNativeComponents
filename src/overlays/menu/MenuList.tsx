@@ -1,4 +1,4 @@
-import { type RefObject, useId, useRef } from "react";
+import { type RefObject, useId, useMemo, useRef } from "react";
 import {
     type LayoutChangeEvent,
     type StyleProp,
@@ -21,7 +21,7 @@ export type MenuListProps = {
     menuRef?: RefObject<ViewInstance | null>;
     accessibilityLabel?: string;
     autoFocus?: boolean;
-    initialIndex?: number;
+    initialScrollIndex?: number;
     menuTheme?: DeepPartial<MenuTheme>;
     style?: StyleProp<ViewStyle>;
     onLayout?: (event: LayoutChangeEvent) => void;
@@ -34,7 +34,7 @@ export const MenuList = ({
     menuRef,
     accessibilityLabel,
     autoFocus = false,
-    initialIndex,
+    initialScrollIndex,
     menuTheme,
     style,
     onLayout,
@@ -42,11 +42,15 @@ export const MenuList = ({
     const menuId = useId();
     const internalRef = useRef<ViewInstance>(null);
     const resolvedRef = menuRef ?? internalRef;
+    const navigationEntries = useMemo(
+        () => getMenuNavigationEntries(entries),
+        [entries],
+    );
     const { activeIndex } = useMenuKeyboardNavigation({
         menuRef: resolvedRef,
         menuId,
-        entries: getMenuNavigationEntries(entries),
-        initialIndex,
+        entries: navigationEntries,
+        initialIndex: initialScrollIndex,
         autoFocus,
     });
 
@@ -61,7 +65,7 @@ export const MenuList = ({
         >
             <Menu
                 data={entries}
-                activeIndex={activeIndex}
+                activeIndex={activeIndex ?? initialScrollIndex}
                 initialNumToRender={entries.length}
                 theme={menuTheme}
                 keyExtractor={(entry) => entry.key}

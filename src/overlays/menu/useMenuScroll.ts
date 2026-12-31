@@ -45,6 +45,11 @@ export const useMenuScroll = <T>({
         (animated: boolean) => {
             if (!hasActiveIndex) return;
 
+            if (activeIndex === 0) {
+                listRef.current?.scrollToOffset({ offset: 0, animated });
+                return;
+            }
+
             listRef.current?.scrollToIndex({
                 index: activeIndex,
                 animated,

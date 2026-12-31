@@ -35,25 +35,11 @@ export const getEnabledMenuIndices = (
     return indices;
 };
 
-export const getInitialMenuIndex = (
-    entries: ReadonlyArray<MenuNavigationEntry>,
-    initialIndex?: number,
-): number | undefined => {
-    const enabledIndices = getEnabledMenuIndices(entries);
-    const firstIndex = enabledIndices[0];
-    if (firstIndex === undefined) return undefined;
-
-    if (initialIndex !== undefined && enabledIndices.includes(initialIndex)) {
-        return initialIndex;
-    }
-
-    return firstIndex;
-};
-
 export const getNextMenuIndex = (
     entries: ReadonlyArray<MenuNavigationEntry>,
     currentIndex: number | undefined,
     key: string,
+    initialIndex?: number,
 ): number | undefined => {
     const enabledIndices = getEnabledMenuIndices(entries);
     const firstIndex = enabledIndices[0];
@@ -62,16 +48,20 @@ export const getNextMenuIndex = (
     const lastIndex = enabledIndices[enabledIndices.length - 1] ?? firstIndex;
     const currentPosition =
         currentIndex === undefined ? -1 : enabledIndices.indexOf(currentIndex);
+    const initialTargetIndex =
+        initialIndex !== undefined && enabledIndices.includes(initialIndex)
+            ? initialIndex
+            : undefined;
 
     switch (key) {
         case "ArrowDown":
-            if (currentPosition < 0) return firstIndex;
+            if (currentPosition < 0) return initialTargetIndex ?? firstIndex;
             return (
                 enabledIndices[(currentPosition + 1) % enabledIndices.length] ??
                 firstIndex
             );
         case "ArrowUp":
-            if (currentPosition < 0) return lastIndex;
+            if (currentPosition < 0) return initialTargetIndex ?? lastIndex;
             return (
                 enabledIndices[
                     (currentPosition - 1 + enabledIndices.length) %
