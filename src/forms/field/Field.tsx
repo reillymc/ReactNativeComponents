@@ -9,6 +9,7 @@ import { Text } from "../../typography/text";
 import type { FieldTheme, InputVariant } from "./Field.theme";
 import { FieldContext } from "./FieldContext";
 import { useFieldControlRegistry } from "./useFieldControlRegistry";
+import { useFieldErrorDisplay } from "./useFieldErrorDisplay";
 
 const useFieldIds = () => {
     const id = useId().replace(/:/g, "");
@@ -35,6 +36,7 @@ type FieldBaseProps = {
      * field is invalid and shows the error state.
      */
     error?: string;
+    errorDisplay?: "immediate" | "afterBlur";
     required?: boolean;
     disabled?: boolean;
     readOnly?: boolean;
@@ -70,6 +72,7 @@ export const Field: FC<FieldProps> = ({
     hideLabel,
     help,
     error,
+    errorDisplay = "immediate",
     required = false,
     disabled = false,
     readOnly = false,
@@ -85,6 +88,10 @@ export const Field: FC<FieldProps> = ({
     });
     const { registerControl, focusFirstControl } =
         useFieldControlRegistry(disabled);
+    const { visibleError, focusHandlers } = useFieldErrorDisplay(
+        error,
+        errorDisplay === "afterBlur",
+    );
 
     const hasVisibleLabel = label !== undefined && !hideLabel;
 
@@ -95,19 +102,19 @@ export const Field: FC<FieldProps> = ({
                 label: label ?? "",
                 describedBy: getDescribedBy(
                     help ? ids.helpId : undefined,
-                    error ? ids.errorId : undefined,
+                    visibleError ? ids.errorId : undefined,
                 ),
-                hint: error ?? help,
+                hint: visibleError ?? help,
                 disabled,
                 readOnly,
                 required,
-                invalid: !!error,
+                invalid: !!visibleError,
                 variant,
                 registerControl,
                 focusFirstControl,
             }}
         >
-            <View style={[styles.container, style]}>
+            <View {...focusHandlers} style={[styles.container, style]}>
                 {!!hasVisibleLabel && (
                     <Pressable
                         accessible
@@ -137,11 +144,11 @@ export const Field: FC<FieldProps> = ({
                         </Text>
                     )}
                 </View>
-                {!!(help || error) && (
+                {!!(help || visibleError) && (
                     <View style={styles.status}>
-                        {!!error && (
+                        {!!visibleError && (
                             <Status
-                                message={error}
+                                message={visibleError}
                                 iconSet={icons.error.iconSet}
                                 iconName={icons.error.iconName}
                                 nativeID={ids.errorId}

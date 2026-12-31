@@ -24,6 +24,7 @@ export const TextInput: FC<TextInputProps> = ({
     hideLabel,
     help,
     error,
+    errorDisplay,
     required,
     disabled,
     readOnly,
@@ -40,6 +41,7 @@ export const TextInput: FC<TextInputProps> = ({
             hideLabel={hideLabel}
             help={help}
             error={error}
+            errorDisplay={errorDisplay}
             required={required}
             disabled={disabled}
             readOnly={readOnly}

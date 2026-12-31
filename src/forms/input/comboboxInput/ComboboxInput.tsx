@@ -50,6 +50,7 @@ export const ComboboxInput = <T,>({
     hideLabel,
     help,
     error,
+    errorDisplay,
     required,
     disabled,
     readOnly,
@@ -79,6 +80,7 @@ export const ComboboxInput = <T,>({
             hideLabel={hideLabel}
             help={help}
             error={error}
+            errorDisplay={errorDisplay}
             required={required}
             disabled={disabled}
             readOnly={readOnly}

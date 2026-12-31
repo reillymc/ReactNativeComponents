@@ -34,6 +34,7 @@ type DemoFieldProps = {
     hideLabel?: boolean;
     help?: string;
     error?: string;
+    errorDisplay?: "immediate" | "afterBlur";
     required?: boolean;
     disabled?: boolean;
     readOnly?: boolean;
@@ -250,4 +251,12 @@ export const FieldPropDefinitions = {
         label: "Error text",
         default: undefined,
     },
+    errorDisplay: enumPropDefinition({
+        label: "Error display",
+        default: "immediate",
+        values: [
+            { label: "Immediate", value: "immediate" },
+            { label: "After blur", value: "afterBlur" },
+        ],
+    }),
 } as const satisfies PropDefinitions<DemoFieldProps>;
