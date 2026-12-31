@@ -29,6 +29,7 @@ export const MenuButtonItem = <G extends string>({
     ...props
 }: MenuButtonItemProps & Partial<IconComponentProps<G>>) => {
     const context = useContext(MenuItemContext);
+    const isMultipleSelection = context.selectionMode === "multiple";
     const showSelectedCheck = selected && !iconSet && !iconName;
     const resolvedIconSet =
         iconSet ??
@@ -47,14 +48,22 @@ export const MenuButtonItem = <G extends string>({
             disabled={disabled}
             highlighted={context.active}
             accessibilityLabel={
-                accessibilityLabel ?? (selected ? `${label}, selected` : label)
+                accessibilityLabel ??
+                (selected && !isMultipleSelection
+                    ? `${label}, selected`
+                    : label)
             }
+            aria-checked={isMultipleSelection ? selected : undefined}
             iconSet={resolvedIconSet}
             iconName={resolvedIconName}
-            role="menuitem"
+            role={
+                isMultipleSelection
+                    ? ("menuitemcheckbox" as MenuItemProps["role"])
+                    : "menuitem"
+            }
             tabIndex={-1}
             onPress={() => {
-                context.onDismiss?.();
+                if (!isMultipleSelection) context.onDismiss?.();
                 onPress?.();
             }}
         />

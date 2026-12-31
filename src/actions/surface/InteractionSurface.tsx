@@ -14,6 +14,7 @@ export interface InteractionSurfaceProps
         | "id"
         | "tabIndex"
         | "accessibilityLabel"
+        | "aria-checked"
         | "role"
         | "onFocus"
         | "onBlur"

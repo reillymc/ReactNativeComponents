@@ -10,13 +10,14 @@ import type { DeepPartial } from "@reillymc/es-utils";
 
 import { Menu, type MenuTheme } from "./Menu";
 import { getMenuNavigationEntries, type MenuChildEntry } from "./menuChildren";
-import { MenuItemContext } from "./menuItemContext";
+import { MenuItemContext, type MenuSelectionMode } from "./menuItemContext";
 import { getMenuItemId } from "./menuNavigation";
 import { useMenuKeyboardNavigation } from "./useMenuKeyboardNavigation";
 
 export type MenuListProps = {
     entries: ReadonlyArray<MenuChildEntry>;
     onDismiss: () => void;
+    selectionMode?: MenuSelectionMode;
     menuRef?: RefObject<ViewInstance | null>;
     accessibilityLabel?: string;
     autoFocus?: boolean;
@@ -29,6 +30,7 @@ export type MenuListProps = {
 export const MenuList = ({
     entries,
     onDismiss,
+    selectionMode = "single",
     menuRef,
     accessibilityLabel,
     autoFocus = false,
@@ -75,6 +77,7 @@ export const MenuList = ({
                                 active: index === activeIndex,
                                 id: getMenuItemId(menuId, index),
                                 onDismiss,
+                                selectionMode,
                             }}
                         >
                             {item.element}

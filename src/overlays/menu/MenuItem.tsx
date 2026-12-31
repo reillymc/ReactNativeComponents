@@ -41,6 +41,7 @@ export interface MenuItemProps {
     disabled?: InteractionSurfaceProps["disabled"];
     id?: InteractionSurfaceProps["id"];
     accessibilityLabel?: string;
+    "aria-checked"?: InteractionSurfaceProps["aria-checked"];
     role?: InteractionSurfaceProps["role"];
     tabIndex?: InteractionSurfaceProps["tabIndex"];
     /** Truncate label and description to a single line with a tail ellipsis. */

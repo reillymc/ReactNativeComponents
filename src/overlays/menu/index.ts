@@ -8,6 +8,9 @@ export {
     getMenuNavigationEntries,
     type MenuChildEntry,
 } from "./menuChildren";
-export { MenuItemContext } from "./menuItemContext";
+export {
+    MenuItemContext,
+    type MenuSelectionMode,
+} from "./menuItemContext";
 export { getMenuItemId } from "./menuNavigation";
 export { useMenuKeyboardNavigation } from "./useMenuKeyboardNavigation";

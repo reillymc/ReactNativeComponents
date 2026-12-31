@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import Octicons from "@react-native-vector-icons/octicons";
 import {
@@ -9,21 +9,73 @@ import {
 import {
     MenuButton,
     MenuButtonItem,
+    type MenuButtonProps,
 } from "@reillymc/react-native-components/overlays";
-import { Text } from "@reillymc/react-native-components/typography";
 
-import { ComponentPage } from "../demo/components";
+import {
+    ComponentPage,
+    enumPropDefinition,
+    type PropDefinitions,
+    PropsPanel,
+    useComponentProps,
+} from "../demo/components";
 
 const labels = {
     one: "Item one",
+    two: "Item two",
     three: "Item three",
     four: "Item four",
 } as const;
 
 type SelectedKey = keyof typeof labels;
 
+type DemoProps = Required<Pick<MenuButtonProps, "selectionMode">>;
+
+const propDefinitions: PropDefinitions<DemoProps> = {
+    selectionMode: enumPropDefinition({
+        label: "Selection mode",
+        default: "single",
+        values: [
+            { label: "Single", value: "single" },
+            { label: "Multiple", value: "multiple" },
+        ],
+    }),
+};
+
 const MenuPage = () => {
-    const [selectedKey, setSelectedKey] = useState<SelectedKey>("one");
+    const { props, onChange } = useComponentProps(propDefinitions);
+    const [selectedKeys, setSelectedKeys] = useState<
+        ReadonlyArray<SelectedKey>
+    >(["one"]);
+    const isMultiple = props.selectionMode === "multiple";
+
+    useEffect(() => {
+        if (props.selectionMode !== "single") return;
+
+        setSelectedKeys((current) =>
+            current.length > 1 ? current.slice(0, 1) : current,
+        );
+    }, [props.selectionMode]);
+
+    const selectOption = (key: SelectedKey) => {
+        setSelectedKeys((current) => {
+            const isSelected = current.includes(key);
+
+            if (!isMultiple) return isSelected ? [] : [key];
+
+            return isSelected
+                ? current.filter((value) => value !== key)
+                : [...current, key];
+        });
+    };
+
+    const selectedLabels = selectedKeys.map((key) => labels[key]).join(", ");
+    const triggerLabel =
+        selectedKeys.length === 0
+            ? "Select option"
+            : selectedKeys.length === 1
+              ? selectedLabels
+              : `${selectedKeys.length} selected`;
 
     return (
         <ComponentPage
@@ -33,7 +85,7 @@ const MenuPage = () => {
                     <MenuButton
                         trigger={
                             <Tag
-                                label={labels[selectedKey]}
+                                label={triggerLabel}
                                 tone="light"
                                 icon={
                                     <TagIcon
@@ -45,31 +97,47 @@ const MenuPage = () => {
                         }
                         accessibilityLabel="Choose option"
                         menuWidth={280}
+                        selectionMode={props.selectionMode}
                     >
                         <MenuButtonItem
-                            label="Item one"
+                            label={labels.one}
                             description="First option"
-                            selected={selectedKey === "one"}
-                            onPress={() => setSelectedKey("one")}
+                            selected={selectedKeys.includes("one")}
+                            onPress={() => selectOption("one")}
                         />
-                        <MenuButtonItem label="Item two" disabled />
-                        <Divider />
                         <MenuButtonItem
-                            label="Item three"
+                            label={labels.two}
+                            description="Second option"
+                            disabled
+                        />
+                        <MenuButtonItem
+                            label={labels.three}
                             description="Third option"
-                            selected={selectedKey === "three"}
-                            onPress={() => setSelectedKey("three")}
+                            selected={selectedKeys.includes("three")}
+                            onPress={() => selectOption("three")}
                         />
                         <MenuButtonItem
-                            label="Item four"
-                            selected={selectedKey === "four"}
-                            onPress={() => setSelectedKey("four")}
+                            label={labels.four}
+                            selected={selectedKeys.includes("four")}
+                            onPress={() => selectOption("four")}
                         />
+                        {isMultiple && <Divider />}
+                        {isMultiple && (
+                            <MenuButtonItem
+                                label="Clear"
+                                disabled={selectedKeys.length === 0}
+                                onPress={() => setSelectedKeys([])}
+                            />
+                        )}
                     </MenuButton>
-                    <Text variant="caption">
-                        Selected: {labels[selectedKey]}
-                    </Text>
                 </View>
+            }
+            propsPanel={
+                <PropsPanel
+                    propValues={props}
+                    propDefinitions={propDefinitions}
+                    onChange={onChange}
+                />
             }
         />
     );

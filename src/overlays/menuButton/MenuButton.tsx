@@ -11,7 +11,13 @@ import {
     type ViewStyle,
 } from "react-native";
 
-import { getMenuChildEntries, type MenuChildEntry, MenuList } from "../menu";
+import { useKey } from "../../hooks";
+import {
+    getMenuChildEntries,
+    type MenuChildEntry,
+    MenuList,
+    type MenuSelectionMode,
+} from "../menu";
 import { MenuButtonItem } from "./MenuButtonItem";
 
 export interface MenuButtonProps {
@@ -21,6 +27,7 @@ export interface MenuButtonProps {
     menuWidth?: number;
     disabled?: boolean;
     style?: StyleProp<ViewStyle>;
+    selectionMode?: MenuSelectionMode;
 }
 
 type MenuPosition = {
@@ -36,6 +43,7 @@ type MenuButtonOverlayProps = {
     screenHeight: number;
     screenWidth: number;
     position: MenuPosition;
+    selectionMode: MenuSelectionMode;
     onDismiss: () => void;
 };
 
@@ -46,8 +54,11 @@ const MenuButtonOverlay = ({
     screenHeight,
     screenWidth,
     position,
+    selectionMode,
     onDismiss,
 }: MenuButtonOverlayProps) => {
+    useKey("Escape", onDismiss);
+
     const selectedIndex = entries.findIndex(
         (entry) => entry.kind === "item" && entry.selected === true,
     );
@@ -66,6 +77,7 @@ const MenuButtonOverlay = ({
             <MenuList
                 entries={entries}
                 onDismiss={onDismiss}
+                selectionMode={selectionMode}
                 accessibilityLabel={accessibilityLabel}
                 autoFocus
                 initialIndex={selectedIndex >= 0 ? selectedIndex : undefined}
@@ -90,7 +102,7 @@ const MenuButtonOverlay = ({
 };
 
 /**
- * Button-triggered menu for actions and single-select choices. Pass
+ * Button-triggered menu for actions and single- or multi-select choices. Pass
  * `MenuButtonItem` and `Divider` children directly (arrays and fragments are
  * supported; wrapper components around items are not parsed).
  */
@@ -101,6 +113,7 @@ export const MenuButton = ({
     menuWidth = 280,
     disabled,
     style,
+    selectionMode = "single",
 }: MenuButtonProps) => {
     const triggerRef = useRef<ViewInstance>(null);
     const [visible, setVisible] = useState(false);
@@ -157,6 +170,7 @@ export const MenuButton = ({
                         position={position}
                         screenHeight={screenHeight}
                         screenWidth={screenWidth}
+                        selectionMode={selectionMode}
                         onDismiss={() => setVisible(false)}
                     />
                 </Modal>
